@@ -8,7 +8,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.http.HttpStatus.CREATED;
-import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @RestController
 @RequestMapping("${api.prefix}/products")
@@ -73,6 +72,6 @@ public class ProductController {
 
     @GetMapping("count/brand-and-name")
     public ResponseEntity<ApiResponse> countByBrandAndName(@RequestParam String brand, @RequestParam String name) {
-        return ResponseEntity.status(NOT_FOUND).body(new ApiResponse("No products found!", productService.countByBrandAndName(brand, name)));
+        return ResponseEntity.ok(new ApiResponse("Success", productService.countByBrandAndName(brand, name)));
     }
 }
